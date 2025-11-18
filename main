@@ -1,0 +1,138 @@
+from fpdf import FPDF
+
+pdf = FPDF()
+pdf.set_auto_page_break(auto=True, margin=15)
+
+# ---------- COVER PAGE ----------
+pdf.add_page()
+pdf.set_font("Arial", "B", 28)
+pdf.set_text_color(58, 12, 163)  # Purple
+pdf.cell(0, 20, "DIGITAL.LY", ln=True, align="C")
+
+pdf.set_font("Arial", "", 16)
+pdf.set_text_color(247, 37, 133)  # Pink accent
+pdf.cell(0, 10, "Bold • Modern • Impactful", ln=True, align="C")
+
+pdf.ln(20)
+pdf.set_font("Arial", "B", 20)
+pdf.set_text_color(114, 9, 183)
+pdf.cell(0, 10, "AGENCY PORTFOLIO", ln=True, align="C")
+
+# ---------- ABOUT US ----------
+pdf.add_page()
+pdf.set_font("Arial", "B", 18)
+pdf.set_text_color(114, 9, 183)
+pdf.cell(0, 10, "About Us", ln=True)
+
+pdf.set_font("Arial", "", 12)
+pdf.set_text_color(0, 0, 0)
+about_text = (
+    "Digital.ly is a bold, modern multi-service digital agency delivering high-impact solutions "
+    "in social media, marketing, web development, content creation, transcription, translation, "
+    "and more. Our experienced team builds strategies that are visually powerful and deliver real results."
+)
+pdf.multi_cell(0, 8, about_text)
+
+# ---------- SERVICES ----------
+pdf.add_page()
+pdf.set_font("Arial", "B", 18)
+pdf.set_text_color(58, 12, 163)
+pdf.cell(0, 10, "Our Services", ln=True)
+
+# Social media & marketing
+pdf.set_font("Arial", "B", 14)
+pdf.set_text_color(114, 9, 183)
+pdf.cell(0, 10, "Social Media & Marketing", ln=True)
+
+pdf.set_font("Arial", "", 12)
+services_1 = (
+    "- Meta Ads\n"
+    "- Social Media Management\n"
+    "- Content Creation\n"
+    "- SEO\n"
+    "- Branding, Logos & Templates\n"
+    "- Invitation Videos\n"
+    "- Content Writing"
+)
+pdf.multi_cell(0, 8, services_1)
+
+# Web & language services
+pdf.ln(4)
+pdf.set_font("Arial", "B", 14)
+pdf.set_text_color(114, 9, 183)
+pdf.cell(0, 10, "Web & Language Services", ln=True)
+
+pdf.set_font("Arial", "", 12)
+services_2 = (
+    "- Website Development\n"
+    "- Transcription (Multiple Languages)\n"
+    "- Translation\n"
+    "- Quality Assurance (QA)\n"
+    "- Voice Overs\n"
+    "- Dubbing"
+)
+pdf.multi_cell(0, 8, services_2)
+
+# ---------- CASE STUDIES ----------
+pdf.add_page()
+pdf.set_font("Arial", "B", 18)
+pdf.set_text_color(58, 12, 163)
+pdf.cell(0, 10, "Case Studies & Experience", ln=True)
+
+pdf.set_font("Arial", "B", 14)
+pdf.set_text_color(114, 9, 183)
+pdf.cell(0, 10, "Hospitality: Resorts & Restaurants", ln=True)
+
+pdf.set_font("Arial", "", 12)
+hospitality = (
+    "- Increased engagement\n"
+    "- Higher inquiries\n"
+    "- Premium, consistent branding\n"
+    "- Strong audience growth"
+)
+pdf.multi_cell(0, 8, hospitality)
+
+pdf.ln(5)
+pdf.set_font("Arial", "B", 14)
+pdf.set_text_color(114, 9, 183)
+pdf.cell(0, 10, "Multilingual Transcription & Translation", ln=True)
+
+pdf.set_font("Arial", "", 12)
+transcription = (
+    "- High accuracy\n"
+    "- Clean formatting\n"
+    "- Fast turnaround\n"
+    "- Rigorous QA process"
+)
+pdf.multi_cell(0, 8, transcription)
+
+# ---------- WHY CHOOSE US ----------
+pdf.add_page()
+pdf.set_font("Arial", "B", 18)
+pdf.set_text_color(58, 12, 163)
+pdf.cell(0, 10, "Why Choose Digital.ly?", ln=True)
+
+pdf.set_font("Arial", "", 12)
+points = (
+    "- Modern, bold & colourful creative style\n"
+    "- All-in-one digital solutions\n"
+    "- Strong creative direction\n"
+    "- Experienced multi-language team\n"
+    "- Fast, high-quality output\n"
+    "- Smooth communication & reliable execution"
+)
+pdf.multi_cell(0, 8, points)
+
+# ---------- CONTACT ----------
+pdf.ln(10)
+pdf.set_font("Arial", "B", 16)
+pdf.set_text_color(114, 9, 183)
+pdf.cell(0, 10, "Contact Us", ln=True)
+
+pdf.set_font("Arial", "", 12)
+pdf.set_text_color(0, 0, 0)
+pdf.multi_cell(0, 8, "Email: connectwithdigitally@gmail.com\nPhone: 7004150073\)
+
+# SAVE FILE
+pdf.output("Digitally_Portfolio.pdf")
+print("PDF Generated Successfully!")
